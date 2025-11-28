@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Register - UrbanLegendDB')
+@section('title', 'Register - Alamat')
 
 @section('content')
 <div class="max-w-md mx-auto mt-12">

@@ -19,6 +19,55 @@ class LegendSeeder extends Seeder
             return;
         }
 
+        $imageMapping = [
+            'The White Lady of Balete Drive' => 'images/legends/balete-drive.jpg',
+            'The Cursed Bridge of San Juanico' => 'images/legends/san-juanico-bridge.jpg',
+            'The Headless Priest of Intramuros' => 'images/legends/intramuros-ghost.jpg',
+            'The Diwata of Mount Banahaw' => 'images/legends/mount-banahaw.jpg',
+            'The Aswang of Capiz' => 'images/legends/capiz-aswang.jpg',
+            'The Lost City of Biringan' => 'images/legends/biringan-city.jpg',
+            'The Haunted Hospital of Baguio' => 'images/legends/baguio-hospital.jpg',
+            'The Tikbalang of Mount Makiling' => 'images/legends/mount-makiling.jpg',
+            'The Cursed Mansion of Vigan' => 'images/legends/vigan-mansion.jpg',
+            'The Kapre of the Old Balete Tree' => 'images/legends/balete-tree.jpg',
+            'The Ghost Train of Tutuban' => 'images/legends/tutuban-train.jpg',
+            'The Manananggal of Siquijor' => 'images/legends/siquijor-manananggal.jpg',
+            'The Haunted School of Antipolo' => 'images/legends/antipolo-school.jpg',
+            'The White Lady of UP Diliman' => 'images/legends/up-diliman.jpg',
+            'The Duwende of the Rice Fields' => 'images/legends/rice-fields-duwende.jpg',
+            'The Cursed Well of Pampanga' => 'images/legends/pampanga-well.jpg',
+            'The Ghost Ship of Manila Bay' => 'images/legends/manila-bay-ship.jpg',
+            'The Enchanted Forest of Bohol' => 'images/legends/bohol-forest.jpg',
+            'The Haunted Tunnel of Bataan' => 'images/legends/bataan-tunnel.jpg',
+            'The Mermaid of Taal Lake' => 'images/legends/taal-lake-mermaid.jpg',
+            'The Cursed Cemetery of La Loma' => 'images/legends/la-loma-cemetery.jpg',
+            'The Wandering Soul of EDSA' => 'images/legends/edsa-road.jpg',
+            'The Firefly Spirits of Pampanga' => 'images/legends/pampanga-fireflies.jpg',
+            'The Cursed Mirror of Malacañang' => 'images/legends/malacanang-mirror.jpg',
+            'The Guardian Spirits of Mayon Volcano' => 'images/legends/mayon-volcano.jpg',
+            'The Haunted Lighthouse of Corregidor' => 'images/legends/corregidor-lighthouse.jpg',
+            'The Shape-shifting Snake of Mindanao' => 'images/legends/mindanao-snake.jpg',
+            'The Cursed Gold of Yamashita' => 'images/legends/yamashita-treasure.jpg',
+            'The Haunted Theater of Manila' => 'images/legends/manila-theater.jpg',
+            'The Water Spirits of Laguna de Bay' => 'images/legends/laguna-bay.jpg',
+            'The Cursed Bell of Quiapo Church' => 'images/legends/quiapo-bell.jpg',
+            'The Forest Guardians of Palawan' => 'images/legends/palawan-forest.jpg',
+            'The Haunted Mansion of Iloilo' => 'images/legends/iloilo-mansion.jpg',
+            'The Cursed Amulet of Cebu' => 'images/legends/cebu-amulet.jpg',
+            'The Ghostly Procession of Antipolo' => 'images/legends/antipolo-procession.jpg',
+            'The Enchanted Cave of Sagada' => 'images/legends/sagada-cave.jpg',
+            'The Haunted Hospital of Quezon City' => 'images/legends/quezon-hospital.jpg',
+            'The Cursed Statue of Rizal Park' => 'images/legends/rizal-park-statue.jpg',
+            'The Wailing Woman of Marikina' => 'images/legends/marikina-river.jpg',
+            'The Guardian Dragon of the Cordilleras' => 'images/legends/cordillera-dragon.jpg',
+            'The Haunted University of the East' => 'images/legends/ue-campus.jpg',
+            'The Cursed Painting of the National Museum' => 'images/legends/national-museum.jpg',
+            'The Fire Spirits of Mount Pinatubo' => 'images/legends/pinatubo-fire.jpg',
+            'The Haunted Subway Station of Manila' => 'images/legends/manila-subway.jpg',
+            'The Cursed Ring of Intramuros' => 'images/legends/intramuros-ring.jpg',
+            'The Guardian Spirits of Chocolate Hills' => 'images/legends/chocolate-hills.jpg',
+        ];
+
         $legends = [
             [
                 'title' => 'The White Lady of Balete Drive',
@@ -490,30 +539,40 @@ class LegendSeeder extends Seeder
 
             $user = $users->random();
 
-            $imageThemes = [
-                'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
-                'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
-            ];
+            $imagePath = null;
             
-            $imageUrl = $imageThemes[array_rand($imageThemes)];
+            if (isset($imageMapping[$legendData['title']])) {
+                $mappedPath = $imageMapping[$legendData['title']];
+                $localPath = base_path('public/' . $mappedPath);
+                
+                if (file_exists($localPath)) {
+                    $imagePath = $mappedPath;
+                } else {
+                    $pathInfo = pathinfo($mappedPath);
+                    $altPath = $pathInfo['dirname'] . '/' . $pathInfo['filename'] . '.jpeg';
+                    $altLocalPath = base_path('public/' . $altPath);
+                    
+                    if (file_exists($altLocalPath)) {
+                        $imagePath = $altPath;
+                    } else {
+                        $fallbackImages = [
+                            'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
+                            'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
+                            'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
+                            'https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=800&h=600&fit=crop',
+                            'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=800&h=600&fit=crop',
+                        ];
+                        $imagePath = $fallbackImages[array_rand($fallbackImages)];
+                    }
+                }
+            } else {
+                $fallbackImages = [
+                    'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=600&fit=crop',
+                    'https://images.unsplash.com/photo-1519682337058-a94d519337bc?w=800&h=600&fit=crop',
+                ];
+                $imagePath = $fallbackImages[array_rand($fallbackImages)];
+            }
             
             Legend::create([
                 'title' => $legendData['title'],
@@ -527,7 +586,7 @@ class LegendSeeder extends Seeder
                 'user_id' => $user->id,
                 'status' => 'approved',
                 'views_count' => rand(50, 2000),
-                'image_path' => $imageUrl,
+                'image_path' => $imagePath,
             ]);
         }
 

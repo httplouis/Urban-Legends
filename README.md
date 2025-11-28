@@ -1,167 +1,228 @@
-# UrbanLegendDB - Geolocated Folklore Map
+# Alamat
 
-A Laravel web application that allows users to submit and explore local myths, haunted places, and urban legends pinned on an interactive map.
+Laravel web application para sa pag-explore at pag-submit ng urban legends na may interactive map.
 
-## Features
+## 📋 Prerequisites (Kailangan)
 
-- Interactive map with Leaflet.js showing all approved legends
-- Full CRUD operations for legends
-- User authentication and registration
-- Admin moderation dashboard
-- Category management
-- Image uploads for legends
-- Search and filter functionality
-- View counter for each legend
-- Related legends suggestions
-- Responsive design with Tailwind CSS
+Bago mo i-run ang project, siguraduhin na mayroon ka ng:
 
-## Requirements
+- **PHP 8.2 o mas mataas** - [Download PHP](https://www.php.net/downloads.php)
+- **Composer** - [Download Composer](https://getcomposer.org/download/)
+- **Node.js 18+ at npm** - [Download Node.js](https://nodejs.org/)
+- **Git** (optional, para sa version control)
 
-- PHP 8.2 or higher
-- Composer
-- MySQL (XAMPP)
-- Node.js and npm
+## 🚀 Setup Instructions (Paano i-setup)
 
-## Installation
+### Step 1: I-clone o i-download ang project
 
-1. Clone the repository or extract the project files
+Kung naka-Git ka:
+```bash
+git clone <repository-url>
+cd Finals
+```
 
-2. Install PHP dependencies:
+O kung naka-download mo lang, i-extract at pumunta sa project folder.
+
+### Step 2: I-install ang dependencies
+
+**PHP Dependencies (Composer):**
 ```bash
 composer install
 ```
 
-3. Install Node dependencies:
+**JavaScript Dependencies (npm):**
 ```bash
 npm install
 ```
 
-4. Copy `.env.example` to `.env` (if it exists) or create a new `.env` file:
-```bash
-cp .env.example .env
-```
+### Step 3: I-configure ang environment file
 
-5. Generate application key:
-```bash
-php artisan key:generate
-```
+Gumawa ng `.env` file mula sa `.env.example` (kung meron) o gumawa ng bago:
 
-6. Configure your `.env` file with database settings:
+**Para sa SQLite (Recommended - mas madali):**
 ```env
+APP_NAME="Alamat"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_TIMEZONE=UTC
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=sqlite
+DB_DATABASE=database/database.sqlite
+```
+
+**Para sa MySQL (Kung gusto mo MySQL):**
+```env
+APP_NAME="Alamat"
+APP_ENV=local
+APP_KEY=
+APP_DEBUG=true
+APP_TIMEZONE=UTC
+APP_URL=http://localhost:8000
+
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_DATABASE=urbanlegenddb
 DB_USERNAME=root
 DB_PASSWORD=
-
-APP_NAME="UrbanLegendDB"
 ```
 
-7. Create the database in phpMyAdmin:
-   - Open XAMPP and start MySQL
-   - Go to phpMyAdmin (http://localhost/phpmyadmin)
-   - Create a new database named `urbanlegenddb`
+**Important:** 
+- Para sa SQLite: Siguraduhin na mayroon `database/database.sqlite` file. Kung wala, gumawa:
+  ```bash
+  touch database/database.sqlite
+  # O sa Windows PowerShell:
+  New-Item database/database.sqlite -ItemType File
+  ```
+- Para sa MySQL: Gumawa ng database na `urbanlegenddb` sa phpMyAdmin o MySQL.
 
-8. Run migrations and seeders:
+### Step 4: Generate ang application key
+
+```bash
+php artisan key:generate
+```
+
+### Step 5: I-run ang migrations at seeders
+
+Ito ang magse-setup ng database tables at maglalagay ng sample data:
+
 ```bash
 php artisan migrate --seed
 ```
 
-9. Create storage link for images:
+### Step 6: I-link ang storage (para sa images)
+
 ```bash
 php artisan storage:link
 ```
 
-10. Build assets:
+### Step 7: I-build ang frontend assets
+
 ```bash
 npm run build
 ```
 
-11. Start the development server:
+## ▶️ Paano i-run ang Project
+
+### Option 1: Gamit ang Laravel's built-in server (Recommended)
+
 ```bash
 php artisan serve
 ```
 
-12. Visit http://localhost:8000 in your browser
+Pagkatapos, buksan ang browser at pumunta sa: `http://localhost:8000`
 
-## Default Admin Account
+### Option 2: Gamit ang PHP's built-in server (Para sa Windows)
 
-- Email: `admin@urbanlegenddb.com`
-- Password: `password`
+Pwede mo rin gamitin ang `START_SERVER.bat` file:
+- I-double click ang `START_SERVER.bat` file
+- O i-run sa terminal:
+  ```bash
+  php -S localhost:8000 -t public
+  ```
 
-## Default User Account
+### Option 3: Development mode (para sa live reload)
 
-- Email: `user@urbanlegenddb.com`
-- Password: `password`
+Kung gusto mo ng live reload habang nagde-develop:
 
-## Project Structure
+**Terminal 1:**
+```bash
+php artisan serve
+```
 
-- `app/Http/Controllers/` - All controllers
-- `app/Models/` - Eloquent models
-- `database/migrations/` - Database migrations
-- `database/seeders/` - Database seeders
-- `resources/views/` - Blade templates
-- `routes/web.php` - Web routes
-- `public/storage/` - Public storage for images (symlinked)
+**Terminal 2:**
+```bash
+npm run dev
+```
 
-## Technologies Used
+## 👤 Default Accounts
 
-- Laravel 12
-- MySQL
-- Tailwind CSS 4.0
-- Leaflet.js
-- Vite
+Pagkatapos ng migration at seeding, pwede mo gamitin ang mga account na ito:
 
-## Features Breakdown
+- **Admin Account:**
+  - Email: `admin@urbanlegenddb.com`
+  - Password: `password`
 
-### For Users
-- Browse legends on interactive map
-- Search and filter legends
-- Submit new legends (pending approval)
-- View legend details with map location
-- Edit/delete own submissions
+- **User Account:**
+  - Email: `user@urbanlegenddb.com`
+  - Password: `password`
 
-### For Admins
-- Approve/reject legend submissions
-- Manage all legends
-- Create/edit/delete categories
-- View dashboard with statistics
-- View analytics and popular legends
+## 📁 Project Structure
 
-## CRUD Operations
+```
+Finals/
+├── app/                    # Application logic
+│   ├── Http/Controllers/   # Controllers
+│   └── Models/             # Eloquent models
+├── database/
+│   ├── migrations/         # Database migrations
+│   ├── seeders/            # Database seeders
+│   └── database.sqlite     # SQLite database file
+├── public/                 # Public assets
+│   └── images/             # Image files
+├── resources/
+│   ├── views/              # Blade templates
+│   ├── css/                # CSS files
+│   └── js/                 # JavaScript files
+├── routes/                 # Route definitions
+└── storage/                # Storage for uploads
+```
 
-### Legends
-- **Create**: Submit new legend with location, image, and details
-- **Read**: View all legends on map and list, view individual legend details
-- **Update**: Edit legend information (admin or owner)
-- **Delete**: Remove legend (admin or owner)
+## 🛠️ Useful Commands
 
-### Categories
-- **Create**: Admin can create new categories
-- **Read**: View all categories
-- **Update**: Admin can edit categories
-- **Delete**: Admin can delete categories (if no legends exist)
+```bash
+# Clear cache
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
 
-## Notes
+# Run migrations only (walang seed)
+php artisan migrate
 
-- All user-submitted legends start with "pending" status
-- Only admins can approve/reject submissions
-- Images are stored in `storage/app/public/legends/`
-- Map uses OpenStreetMap tiles
-- Responsive design works on mobile, tablet, and desktop
+# Run seeders only
+php artisan db:seed
 
-## Troubleshooting
+# Create new migration
+php artisan make:migration create_table_name
 
-If images don't display:
-- Run `php artisan storage:link` to create the symbolic link
-- Check that `storage/app/public/legends/` directory exists and is writable
+# Create new controller
+php artisan make:controller ControllerName
+```
 
-If database connection fails:
-- Ensure XAMPP MySQL is running
-- Check database credentials in `.env`
-- Verify database `urbanlegenddb` exists
+## ⚠️ Troubleshooting
 
-## License
+### Problem: "SQLSTATE[HY000] [14] unable to open database file"
+**Solution:** Siguraduhin na mayroon `database/database.sqlite` file at may write permissions.
 
-This project is created for educational purposes.
+### Problem: "Class 'PDO' not found"
+**Solution:** I-enable ang PDO extension sa `php.ini`:
+```ini
+extension=pdo_sqlite
+extension=pdo_mysql
+```
+
+### Problem: "npm: command not found"
+**Solution:** I-install ang Node.js at npm mula sa [nodejs.org](https://nodejs.org/)
+
+### Problem: "Composer: command not found"
+**Solution:** I-install ang Composer mula sa [getcomposer.org](https://getcomposer.org/)
+
+### Problem: Images hindi nagdi-display
+**Solution:** I-run ang `php artisan storage:link` para ma-link ang storage folder.
+
+## 📝 Notes
+
+- Ang project ay gumagamit ng **SQLite** by default (mas madali, walang kailangan ng separate database server)
+- Kung gusto mo ng MySQL, i-change lang ang `DB_CONNECTION` sa `.env` file
+- Ang images ay naka-store sa `public/images/` folder
+- Para sa production, i-set ang `APP_DEBUG=false` at `APP_ENV=production` sa `.env`
+
+## 📄 License
+
+MIT License
+
+---
+
+**Happy Coding! 🎉**

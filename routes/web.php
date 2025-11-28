@@ -16,7 +16,6 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout')->middleware('auth');
 
 Route::get('/legends', [LegendController::class, 'index'])->name('legends.index');
-Route::get('/legends/{legend}', [LegendController::class, 'show'])->name('legends.show');
 
 Route::middleware('auth')->group(function () {
     Route::get('/legends/create', [LegendController::class, 'create'])->name('legends.create');
@@ -25,6 +24,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/legends/{legend}', [LegendController::class, 'update'])->name('legends.update');
     Route::delete('/legends/{legend}', [LegendController::class, 'destroy'])->name('legends.destroy');
 });
+
+Route::get('/legends/{legend}', [LegendController::class, 'show'])->name('legends.show');
 
 Route::prefix('admin')->middleware('admin')->group(function () {
     Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
