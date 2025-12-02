@@ -227,8 +227,9 @@ MIT License
 
 **Happy Coding! 🎉**
 
-
+*************
 .env to 
+
 APP_NAME="Alamat"
 APP_ENV=local
 APP_KEY=base64:jtKzVMdhiX/W9ME3x/4bbO+a1ndM4JzkrMSBQEMoFMY=
