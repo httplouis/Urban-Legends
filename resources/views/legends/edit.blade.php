@@ -58,8 +58,18 @@
 
         <div class="mb-4">
             <label class="block text-sm font-medium mb-2">Select Location on Map *</label>
+
+            <div class="mb-3 flex gap-2">
+                <input
+                    type="text"
+                    id="location-search"
+                    class="flex-1 px-3 py-2 bg-gray-700 border border-gray-600 rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500 placeholder-gray-400"
+                    placeholder="Search for a place, city, or address"
+                >
+            </div>
+
             <div id="map" class="h-64 rounded-lg border border-gray-600"></div>
-            <p class="text-sm text-gray-400 mt-2">Click on the map to set the location</p>
+            <p class="text-sm text-gray-400 mt-2">Click on the map or drag the marker to set the location, or use the search box above.</p>
             <input type="hidden" name="latitude" id="latitude" value="{{ old('latitude', $legend->latitude) }}" required>
             <input type="hidden" name="longitude" id="longitude" value="{{ old('longitude', $legend->longitude) }}" required>
             @error('latitude')
@@ -101,30 +111,59 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-    const lat = parseFloat(document.getElementById('latitude').value);
-    const lng = parseFloat(document.getElementById('longitude').value);
+    const latInput = document.getElementById('latitude');
+    const lngInput = document.getElementById('longitude');
+    const searchInput = document.getElementById('location-search');
+
+    const lat = parseFloat(latInput.value);
+    const lng = parseFloat(lngInput.value);
     
     const map = L.map('map').setView([lat, lng], 13);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors'
+        attribution: '&copy; OpenStreetMap contributors'
     }).addTo(map);
 
     let marker = L.marker([lat, lng], {draggable: true}).addTo(map);
 
-    map.on('click', function(e) {
-        const newLat = e.latlng.lat;
-        const newLng = e.latlng.lng;
-        document.getElementById('latitude').value = newLat;
-        document.getElementById('longitude').value = newLng;
+    function updatePosition(newLat, newLng) {
+        latInput.value = newLat;
+        lngInput.value = newLng;
         marker.setLatLng([newLat, newLng]);
+        map.setView([newLat, newLng], map.getZoom());
+    }
+
+    map.on('click', function(e) {
+        updatePosition(e.latlng.lat, e.latlng.lng);
     });
 
-    marker.on('dragend', function(e) {
+    marker.on('dragend', function() {
         const position = marker.getLatLng();
-        document.getElementById('latitude').value = position.lat;
-        document.getElementById('longitude').value = position.lng;
+        updatePosition(position.lat, position.lng);
     });
+
+    if (searchInput) {
+        searchInput.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (!query) return;
+
+                fetch('https://nominatim.openstreetmap.org/search?format=json&q=' + encodeURIComponent(query))
+                    .then(response => response.json())
+                    .then(results => {
+                        if (results && results.length > 0) {
+                            const result = results[0];
+                            const newLat = parseFloat(result.lat);
+                            const newLng = parseFloat(result.lon);
+                            updatePosition(newLat, newLng);
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Geocoding error:', error);
+                    });
+            }
+        });
+    }
 });
 </script>
 @endsection
-

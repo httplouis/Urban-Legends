@@ -15,7 +15,7 @@ class LegendController extends Controller
     {
         $query = Legend::with(['category', 'user'])->approved();
 
-        if ($request->has('search')) {
+        if ($request->filled('search')) {
             $search = $request->search;
             $query->where(function($q) use ($search) {
                 $q->where('title', 'like', "%{$search}%")
@@ -24,11 +24,11 @@ class LegendController extends Controller
             });
         }
 
-        if ($request->has('category')) {
+        if ($request->filled('category')) {
             $query->where('category_id', $request->category);
         }
 
-        if ($request->has('type')) {
+        if ($request->filled('type')) {
             $query->where('type', $request->type);
         }
 
@@ -40,6 +40,18 @@ class LegendController extends Controller
         }
 
         return view('legends.index', compact('legends', 'categories'));
+    }
+
+    public function myLegends(Request $request)
+    {
+        $user = $request->user();
+
+        $legends = Legend::with('category')
+            ->where('user_id', $user->id)
+            ->latest()
+            ->paginate(12);
+
+        return view('legends.my_legends', compact('legends'));
     }
 
     public function create()

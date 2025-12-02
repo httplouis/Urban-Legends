@@ -23,6 +23,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/legends/{legend}/edit', [LegendController::class, 'edit'])->name('legends.edit');
     Route::put('/legends/{legend}', [LegendController::class, 'update'])->name('legends.update');
     Route::delete('/legends/{legend}', [LegendController::class, 'destroy'])->name('legends.destroy');
+
+    Route::get('/my-legends', [LegendController::class, 'myLegends'])->name('legends.my');
 });
 
 Route::get('/legends/{legend}', [LegendController::class, 'show'])->name('legends.show');
